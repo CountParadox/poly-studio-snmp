@@ -1,29 +1,55 @@
-# Poly Studio SNMP for Home Assistant
+# Poly Studio Video Bar for Home Assistant
 
-Monitors a Poly Studio video bar (developed against a Studio X70 on software 4.2.2) over
-SNMP v2c, using the read-only `POLYCOM-ENDPOINT-MIB` (`1.3.6.1.4.1.13885.101`).
+Home Assistant integration for Poly Studio video bars. It monitors the bar over SNMP
+v2c and, if you give it the device's admin login, controls it through the Poly VideoOS
+REST API. Local polling, no cloud, no extra Python packages.
 
-Optionally, if you give it the device's admin login, it also uses the Poly VideoOS REST API
-for controls: mute, volume, dial, answer and end call, DTMF, camera presets, calendar,
-digital signage, camera snapshots and reboot.
+> **Tested with:** Studio X70 (software 4.2.2), for SNMP monitoring, mute, volume and
+> end call. Dial, answer, DTMF, presets, calendar, signage and snapshots have not yet
+> been tested against real hardware.
 
-Local polling, no cloud, no extra Python packages.
+## Features
+
+- **Call monitoring**: in call, sending content, far site, latency, jitter, packet
+  loss, video rate and resolution.
+- **Device health**: status of the hardware, SIP registration, camera, microphone and
+  network interface.
+- **Call control** (admin login needed): dial, answer, end call, join a meeting and
+  send DTMF.
+- **Room controls** (admin login needed): microphone and camera mute, volume, camera
+  presets, digital signage and reboot.
+- **Calendar and snapshots** (admin login needed): the bar's meetings and still
+  images from its camera.
 
 ## Requirements
 
 - Home Assistant 2024.11 or later
 - SNMP v2c enabled on the video bar, with a read-only community (port 161/UDP)
 
-## Installation (HACS)
+## Installation
 
-1. In HACS, open the menu (⋮) → **Custom repositories**.
-2. Add this repository's URL with type **Integration**.
-3. Install **Poly Studio SNMP** and restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration → Poly Studio SNMP** and enter
-   the host, port and community.
+### Home Assistant Marketplace
 
-Manual install: copy `custom_components/poly_studio_snmp` into your `config/custom_components`
-folder and restart.
+[![Open this repository in the Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=CountParadox&repository=poly-studio-snmp&category=integration)
+
+1. Press the button above. If the Marketplace doesn't know this repository yet, it
+   offers to add it as a custom repository first.
+2. Install **Poly Studio Video Bar** and restart Home Assistant.
+
+The Marketplace needs Home Assistant 2026.11 or later. On earlier versions, add
+`https://github.com/CountParadox/poly-studio-snmp` with type **Integration** under
+**Custom repositories** in HACS.
+
+### Manual
+
+Copy `custom_components/poly_studio_snmp` into your Home Assistant
+`config/custom_components` folder and restart.
+
+## Setup
+
+**Settings → Devices & services → Add integration → Poly Studio Video Bar**, then
+enter the host, port and community. The admin user name and password are optional;
+see [REST controls](#rest-controls-optional).
 
 ## Entities
 
@@ -94,6 +120,7 @@ integration stops trying until it is reconfigured, to avoid locking the account.
 
 ## Notes and limitations
 
+- SNMP monitoring uses the read-only `POLYCOM-ENDPOINT-MIB` (`1.3.6.1.4.1.13885.101`).
 - The device refreshes its SNMP data roughly every 15 seconds; the integration polls every 30.
 - The call table only exists during a call, so call sensors are `unknown` when idle.
 - Only the first active call is reported.
@@ -104,3 +131,12 @@ integration stops trying until it is reconfigured, to avoid locking the account.
   and end call controls have been used on a Studio X70; dial, answer, DTMF, presets, calendar,
   signage and snapshots have not yet been tested against real hardware.
 - The camera snapshot is a still image stored by the device, not a live stream.
+
+## Trademark
+
+Poly and Polycom are trademarks of their respective owners. This project is not
+affiliated with or endorsed by them.
+
+## More integrations
+
+All of my Home Assistant integrations: <https://countparadox.github.io/ha-integrations/>

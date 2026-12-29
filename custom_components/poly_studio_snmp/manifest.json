@@ -1,6 +1,6 @@
 {
   "domain": "poly_studio_snmp",
-  "name": "Poly Studio SNMP",
+  "name": "Poly Studio Video Bar",
   "codeowners": ["@CountParadox"],
   "config_flow": true,
   "documentation": "https://github.com/CountParadox/poly-studio-snmp",
@@ -8,5 +8,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/CountParadox/poly-studio-snmp/issues",
   "requirements": [],
-  "version": "0.3.1"
+  "version": "0.3.2"
 }
