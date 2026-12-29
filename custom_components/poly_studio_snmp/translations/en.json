@@ -27,7 +27,7 @@
     "error": {
       "cannot_connect": "No SNMP response, or the device does not expose the Poly endpoint MIB.",
       "invalid_auth": "The device rejected the admin user name or password.",
-      "rest_cannot_connect": "SNMP works, but the REST API at https://<host>/rest could not be reached."
+      "rest_cannot_connect": "SNMP works, but its REST API (https, path /rest) could not be reached."
     },
     "abort": {
       "already_configured": "This device is already configured.",
